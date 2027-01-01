@@ -100,9 +100,8 @@ Discover and open public-domain and open-access books straight from legal librar
 - **Custom Fonts:** Choose from built-in typefaces (`Google Sans`, `Literata`, `MiSans`, `Fredoka`, `Quicksand`, `Nunito`, `Comfortaa`, `Noto Sans`, `Plus Jakarta Sans`) or upload your own `.ttf` / `.otf` fonts.
 - **Adjustable Layout:** Fine-tune font size, line height, and reading spacing with live preview.
 
-### Offline-First & Cloud Ready
-- **100% offline reading:** Your imported library, highlights, notes, and progress stay saved locally on your device.
-- **Optional Google Drive Sync:** Connect your Google account to browse Drive books, open them in free-flow EPUB mode, and upload files to your **Rusty Md notes** folder.
+### 100% Offline-First & Private
+- **Zero accounts or API keys required:** Your imported library, highlights, notes, and reading progress stay completely local on your device.
 
 ---
 

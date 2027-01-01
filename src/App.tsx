@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Library, Search, Settings } from 'lucide-react';
-import type { User } from 'firebase/auth';
 import type {
   Annotation,
   Bookmark,
@@ -11,12 +10,6 @@ import type {
 import { SEED_ANNOTATIONS, SEED_BOOKMARKS, SEED_DOCUMENTS } from './data/seedLibrary';
 import { DEFAULT_READER_SETTINGS, detectFormat } from './utils/formatLogic';
 import { parseBufferAsDocument, type ParsedDocumentResult } from './utils/fileParsers';
-import {
-  clearCachedAccessToken,
-  initGoogleAuth,
-  signInWithGoogle,
-  signOutFromGoogle,
-} from './utils/googleAuth';
 import {
   deleteBinaryBlob,
   loadCustomFontBlob,
@@ -62,32 +55,11 @@ export default function App() {
   const [jumpTarget, setJumpTarget] = useState<{ chapterIndex?: number; blockId?: string } | null>(null);
   const [importTab, setImportTab] = useState<'file' | 'url' | null>(null);
 
-  // Google Sign-In & Drive OAuth state (token held strictly in memory)
-  const [googleUser, setGoogleUser] = useState<User | null>(null);
-  const [googleToken, setGoogleToken] = useState<string | null>(null);
-  const [isSigningIn, setIsSigningIn] = useState(false);
-  const [authNotice, setAuthNotice] = useState<string | null>(null);
-
   useEffect(() => storage.saveDocuments(documents), [documents]);
   useEffect(() => storage.saveAnnotations(annotations), [annotations]);
   useEffect(() => storage.saveBookmarks(bookmarks), [bookmarks]);
   useEffect(() => storage.saveReaderSettings(readerSettings), [readerSettings]);
   useEffect(() => storage.saveCustomFonts(customFonts), [customFonts]);
-
-  useEffect(() => {
-    const unsubscribe = initGoogleAuth(
-      (user, token) => {
-        setGoogleUser(user);
-        setGoogleToken(token);
-        setAuthNotice(null);
-      },
-      () => {
-        setGoogleUser(null);
-        setGoogleToken(null);
-      }
-    );
-    return unsubscribe;
-  }, []);
 
   useEffect(() => {
     customFonts.forEach((meta) => {
@@ -169,53 +141,6 @@ export default function App() {
   const activeDoc = useMemo(
     () => documents.find((d) => d.id === activeDocId && !d.deletedAt) ?? documents.find((d) => !d.deletedAt) ?? null,
     [documents, activeDocId]
-  );
-
-  const handleGoogleSignIn = useCallback(async () => {
-    setIsSigningIn(true);
-    setAuthNotice(null);
-    try {
-      const result = await signInWithGoogle();
-      setGoogleUser(result.user);
-      setGoogleToken(result.accessToken);
-    } catch (err) {
-      setAuthNotice(
-        err instanceof Error
-          ? err.message
-          : 'Sign-in was cancelled or blocked. Please allow pop-ups and try again.'
-      );
-    } finally {
-      setIsSigningIn(false);
-    }
-  }, []);
-
-  const handleGoogleSignOut = useCallback(async () => {
-    await signOutFromGoogle();
-    setGoogleUser(null);
-    setGoogleToken(null);
-    setAuthNotice(null);
-  }, []);
-
-  const handleAuthExpired = useCallback(() => {
-    clearCachedAccessToken();
-    setGoogleToken(null);
-    setAuthNotice('Your Google Drive session expired. Please sign in again.');
-  }, []);
-
-  const handleOpenDriveBook = useCallback(
-    async (buffer: ArrayBuffer, fileName: string, mimeType: string) => {
-      const format = detectFormat(fileName, mimeType);
-      const parsed = await parseBufferAsDocument(buffer, fileName, format, mimeType);
-      if (parsed.doc.viewMode !== 'comic') parsed.doc.viewMode = 'reflowable';
-      if (parsed.binaryBlob) await saveBinaryBlob(parsed.doc.id, parsed.binaryBlob);
-      setDocuments((prev) => [parsed.doc, ...prev]);
-      setActiveDocId(parsed.doc.id);
-      setJumpTarget(null);
-      setShowHighlightsSubpage(false);
-      setTab('reader');
-      setControlsVisible(true);
-    },
-    []
   );
 
   const handleOpenFreeBook = useCallback(async (book: FreeBookResult) => {
@@ -442,17 +367,8 @@ export default function App() {
               theme={theme}
               settings={readerSettings}
               customFonts={customFonts}
-              documents={documents}
               highlightsCount={annotations.length}
               bookmarksCount={bookmarks.length}
-              googleUser={googleUser}
-              googleToken={googleToken}
-              isSigningIn={isSigningIn}
-              authNotice={authNotice}
-              onGoogleSignIn={() => void handleGoogleSignIn()}
-              onGoogleSignOut={() => void handleGoogleSignOut()}
-              onAuthExpired={handleAuthExpired}
-              onOpenDriveBook={handleOpenDriveBook}
               onUpdateSettings={(patch) => setReaderSettings((prev) => ({ ...prev, ...patch }))}
               onResetSettings={() => setReaderSettings({ ...DEFAULT_READER_SETTINGS })}
               onUploadFont={(f) => void handleUploadFont(f)}
