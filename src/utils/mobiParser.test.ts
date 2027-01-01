@@ -18,7 +18,7 @@ test('decompressPalmDoc decodes literals, space-pairs, and LZ77 back-references'
 });
 
 test('extractMobiContent reads valid uncompressed PDB/PalmDOC record text', () => {
-  const body = '<p>Chapter 1: Reflowable MOBI text works offline inside Rust Reader.</p>';
+  const body = '<p>Chapter 1: Reflowable MOBI text works offline inside Rusty Md notes.</p>';
   const bodyBytes = new TextEncoder().encode(body);
   const rec0 = new Uint8Array(36);
   const rec0View = new DataView(rec0.buffer);

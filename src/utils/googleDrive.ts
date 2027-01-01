@@ -43,7 +43,7 @@ const BOOK_EXTENSIONS = new Set([
 
 const GOOGLE_DOC_MIME = 'application/vnd.google-apps.document';
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
-const APP_FOLDER_NAME = 'Rust Reader';
+const APP_FOLDER_NAME = 'Rusty Md notes';
 
 export function isSupportedDriveBook(file: Pick<DriveFileItem, 'name' | 'mimeType'>): boolean {
   if (file.mimeType === GOOGLE_DOC_MIME) return true;

@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Rust Reader — Document & Ebook Reader",
-  "short_name": "Rust Reader",
+  "name": "Rusty Md notes — Document & Ebook Reader",
+  "short_name": "Rusty Md notes",
   "description": "Offline-first Material 3 document and ebook reader with reflowable EPUB mode, PDF viewer, annotations, and reading focus tools.",
   "start_url": "/",
   "scope": "/",

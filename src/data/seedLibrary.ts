@@ -83,7 +83,7 @@ const pdfReflowChapters = mkChapters([
       { type: 'heading', level: 1, text: 'Free-Flow PDF Reading' },
       {
         type: 'paragraph',
-        text: 'This sample PDF document demonstrates Rust Reader converting multi-column PDF pages directly into comfortable EPUB-style free-flow text tailored for Android 9×20 screens.',
+        text: 'This sample PDF document demonstrates Rusty Md notes converting multi-column PDF pages directly into comfortable EPUB-style free-flow text tailored for Android 9×20 screens.',
       },
       {
         type: 'paragraph',
@@ -108,7 +108,7 @@ const mobiSampleChapters = mkChapters([
       { type: 'heading', level: 1, text: 'Chapter 1: Reflowable MOBI & DOC' },
       {
         type: 'paragraph',
-        text: 'Rust Reader opens EPUB, PDF, MOBI, AZW, AZW3, DOC, DOCX, TXT, RTF, ODT, MD, and HTML files directly into clean free-flow text with zero clutter.',
+        text: 'Rusty Md notes opens EPUB, PDF, MOBI, AZW, AZW3, DOC, DOCX, TXT, RTF, ODT, MD, and HTML files directly into clean free-flow text with zero clutter.',
       },
       {
         type: 'paragraph',

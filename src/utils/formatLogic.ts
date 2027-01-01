@@ -455,7 +455,7 @@ export function findDuplicateDocuments(docs: DocumentRecord[]): DocumentRecord[]
 }
 
 export function exportAnnotationsToTxt(annotations: Annotation[], bookTitle?: string): string {
-  const header = bookTitle ? `${bookTitle} — Highlights & Notes` : 'Rust Reader — Highlights & Notes';
+  const header = bookTitle ? `${bookTitle} — Highlights & Notes` : 'Rusty Md notes — Highlights & Notes';
   const lines = [header, '='.repeat(header.length), ''];
   for (const ann of annotations) {
     lines.push(`[${ann.color.toUpperCase()} · ${ann.style.replace('_', ' ')}] ${ann.documentTitle} — ${ann.chapterTitle} (p. ${ann.page})`);
@@ -469,7 +469,7 @@ export function exportAnnotationsToTxt(annotations: Annotation[], bookTitle?: st
 }
 
 export function exportAnnotationsToMarkdown(annotations: Annotation[], bookTitle?: string): string {
-  const header = bookTitle ? `# ${bookTitle} — Highlights & Notes` : '# Rust Reader — Highlights & Notes';
+  const header = bookTitle ? `# ${bookTitle} — Highlights & Notes` : '# Rusty Md notes — Highlights & Notes';
   const lines = [header, ''];
   for (const ann of annotations) {
     lines.push(`### ${ann.documentTitle} · ${ann.chapterTitle} (p. ${ann.page})`);

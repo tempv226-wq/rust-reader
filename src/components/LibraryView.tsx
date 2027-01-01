@@ -48,7 +48,7 @@ export function LibraryView({
       <header className="flex shrink-0 items-center justify-between px-4 pt-5 pb-3">
         <div>
           <h1 className="font-display text-2xl font-semibold tracking-tight text-[var(--rr-text)]">
-            Rust Reader
+            Rusty Md notes
           </h1>
           <p className="text-[11px] text-[var(--rr-text-muted)]">
             {activeDocs.length} books · free-flow offline

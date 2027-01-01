@@ -1,6 +1,6 @@
 {
   "appId": "com.rustreader.app",
-  "appName": "Rust Reader",
+  "appName": "Rusty Md notes",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

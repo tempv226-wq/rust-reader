@@ -141,7 +141,7 @@ export function SettingsView({
         file.type || 'application/octet-stream'
       );
       setDriveFiles((prev) => [uploaded, ...prev.filter((f) => f.id !== uploaded.id)]);
-      setDriveStatus(`Uploaded "${file.name}" to Rust Reader folder.`);
+      setDriveStatus(`Uploaded "${file.name}" to Rusty Md notes folder.`);
     } catch (err) {
       if (err instanceof DriveAuthError) {
         setDriveError(err.message);
@@ -258,7 +258,7 @@ export function SettingsView({
           {!googleUser || !googleToken ? (
             <div className="space-y-2.5">
               <p className="text-[11px] leading-relaxed" style={{ color: theme.muted }}>
-                Connect your Google account to browse Drive books, open them in free-flow EPUB mode, and upload files to your Rust Reader folder.
+                Connect your Google account to browse Drive books, open them in free-flow EPUB mode, and upload files to your Rusty Md notes folder.
               </p>
               <GoogleSignInButton
                 onClick={onGoogleSignIn}
