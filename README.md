@@ -5,19 +5,24 @@
 
   <img src="docs/icon.png" alt="Rusty Md notes Icon" width="96" height="96" />
 
-  # Rusty Md notes
+  # Rusty Md notes — Free Offline Android Ebook & Document Reader
 
-  **Offline-First Document & Ebook Reader for Android**
+  **Read EPUB, PDF, MOBI, AZW3, DOC, DOCX, TXT, RTF, ODT, Markdown & HTML in clean free-flow text.**
 
-  Read any document in clean, reflowable EPUB-style free-flow text — plus search and read thousands of free, legal public-domain books directly inside the app.
+  An offline-first Material 3 Android ebook reader APK with highlights, notes, bookmarks, Read Aloud (TTS), reading lock timer, Bionic Reading, AMOLED dark mode, and legal public-domain book libraries like Project Gutenberg.
 
   <p>
     <a href="https://github.com/tempv226-wq/rust-reader/releases/latest">
-      <img src="https://img.shields.io/badge/Download-Android%20APK-B84A39?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
+      <img src="https://img.shields.io/github/v/release/tempv226-wq/rust-reader?label=Release&color=B84A39&style=for-the-badge&logo=android&logoColor=white" alt="Latest Android APK Release" />
+    </a>
+    <a href="https://github.com/tempv226-wq/rust-reader/releases/latest">
+      <img src="https://img.shields.io/github/downloads/tempv226-wq/rust-reader/total?label=Downloads&color=3DDC84&style=for-the-badge" alt="Total APK Downloads" />
+    </a>
+    <a href="https://github.com/tempv226-wq/rust-reader/stargazers">
+      <img src="https://img.shields.io/github/stars/tempv226-wq/rust-reader?style=for-the-badge&color=F59E0B" alt="GitHub Stars" />
     </a>
     <img src="https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0+" />
-    <img src="https://img.shields.io/badge/Built%20with-Capacitor%20%2B%20React-119EFF?style=for-the-badge&logo=capacitor&logoColor=white" alt="Capacitor + React" />
-    <img src="https://img.shields.io/badge/Design-Material%203-6750A4?style=for-the-badge" alt="Material 3" />
+    <img src="https://img.shields.io/badge/Offline--First-No%20Account%20Needed-6750A4?style=for-the-badge" alt="Offline First" />
   </p>
 </div>
 
@@ -135,3 +140,22 @@ cd android
 ```
 
 Output path: `android/app/build/outputs/apk/debug/app-debug.apk`
+
+---
+
+## FAQ
+
+**Does Rusty Md notes require an account, login, or API key?**
+No. It is 100% offline-first. Your books, highlights, notes, bookmarks, and reading progress are stored locally on your Android device.
+
+**Can it convert PDF and MOBI files into reflowable free-flow text?**
+Yes. PDF, MOBI, AZW, AZW3, DOC, DOCX, TXT, RTF, ODT, Markdown (`MD`), and HTML files are parsed into comfortable, reflowable EPUB-style text tailored for phone screens.
+
+**Is it free and safe to install?**
+Yes. Download the latest APK directly from the [GitHub Releases](https://github.com/tempv226-wq/rust-reader/releases/latest) page.
+
+---
+
+<div align="center">
+  If you find <b>Rusty Md notes</b> useful, consider giving this repository a star on GitHub!
+</div>
