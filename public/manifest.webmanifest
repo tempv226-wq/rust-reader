@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "Rust Reader — Document & Ebook Reader",
+  "short_name": "Rust Reader",
+  "description": "Offline-first Material 3 document and ebook reader with reflowable EPUB mode, PDF viewer, annotations, and reading focus tools.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#F7F6F3",
+  "background_color": "#F7F6F3",
+  "categories": ["books", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

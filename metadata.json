@@ -1,0 +1,6 @@
+{
+  "name": "Rust Reader",
+  "description": "Offline-first Material 3 document and ebook reader supporting reflowable EPUB, TXT, HTML, Markdown, DOCX, fixed-layout PDF, comics, annotations, reading focus tools, and direct document links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
